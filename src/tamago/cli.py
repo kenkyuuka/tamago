@@ -16,6 +16,7 @@ from tamago.formats.pfs.pfsfile import is_pfs
 from tamago.formats.psb.psbfile import MAGIC as PSB_MAGIC
 from tamago.formats.rpa.rpafile import RPA_MAGIC
 from tamago.formats.scumm.hefile import is_he_file
+from tamago.formats.seraph.archive import is_seraph
 from tamago.formats.silky.arcfile import is_silky_arc
 from tamago.formats.xp3.models import XP3_MAGIC
 from tamago.formats.yuris.ypf import YPF_MAGIC
@@ -78,6 +79,10 @@ def detect_format(path):
         # Artemis archives start with "pf" and a version digit; the index
         # must parse too, since two letters are a weak signature.
         return 'pfs'
+    if is_seraph(path):
+        # Seraph archives have fixed names and no signature; the index must fit
+        # the file too, where it has one at the start.
+        return 'seraph'
     if is_he_file(path):
         # SCUMM files start with a block tag, often XORed with 0x69.
         return 'scumm'

@@ -23,6 +23,7 @@ Requires Python 3.10 or later.
 | ARC    | AI6WIN (elf, Silky's; also AKB images) | yes | yes |
 | ARC    | Silky's (Silky's Sakura; length-prefixed names; also AKB images) | yes | yes |
 | PFS    | Artemis Engine (versions 2, 6 and 8; also patch archives `.pfs.000`, ...) | yes | yes |
+| DAT    | Seraph (Assemblage; `ScnPac.Dat`, `Voice0.dat`, `ArchPac.Dat`) | yes | except `ArchPac.Dat` |
 | GPK/VPK | Black Cyc (also Cyc No-nos, CYCLET) | yes | yes |
 | HE0–HE4 | SCUMM, Humongous Entertainment (Freddi Fish 1–5) | yes | no |
 
@@ -116,6 +117,15 @@ tamago extract root.pfs.002 scenario_dir
 tamago create --format pfs scenario_dir root.pfs.002
 tamago pfs create --version 2 game_dir root.pfs   # unencrypted version 2 archive
 ```
+
+Seraph games (e.g. Carmine's *LUSTS*) keep scripts in `ScnPac.Dat`, voices in `Voice0.dat` and images in `ArchPac.Dat`, and tamago recognises them by those names. Members are numbered, not named. Scripts and voices can be edited and repacked. Extraction writes `_seraph_manifest.json`, which `create` needs, and rebuilding an unmodified archive reproduces it byte for byte:
+
+```bash
+tamago extract ScnPac.Dat scripts_dir
+tamago create --format seraph scripts_dir ScnPac.Dat
+```
+
+`ArchPac.Dat` can only be extracted, and needs the game's `ScnPac.Dat` beside it, since a script holds the position of its index. Images are written in the engine's own formats (`.cf`, `.cx`), not converted. Members that only look like images (90% of the archive in *LUSTS*) are skipped; `tamago seraph extract --include-decoys` writes them too.
 
 Black Cyc packs come in pairs: an index and a data file with the same name, `.gtb` + `.gpk` for `.dwq` images and `.vtb` + `.vpk` for `.vaw` voices. Give either file to `extract`. `create` writes both, and rebuilding an extracted pack reproduces the original files byte for byte:
 
