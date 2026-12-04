@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 1.10.0 — 2026-12-04
+
+### Added
+
+- Seraph engine archives (Assemblage; tested with Carmine's *LUSTS*), as format `seraph`: extract and create `ScnPac.Dat` (scripts) and `Voice0.dat` (voices), and extract `ArchPac.Dat` (images, in the engine's own formats). They have no signature, so tamago recognises them by name and index. Extraction writes a manifest (`_seraph_manifest.json`) recording how each script is compressed, and rebuilding an unmodified archive reproduces it byte for byte. The position of the `ArchPac.Dat` index is read from the scripts in the `ScnPac.Dat` beside it. Decoy members, which have an image header but random contents, are skipped unless `--include-decoys` is given.
+
 ## 1.9.0 — 2026-11-25
 
 ### Added

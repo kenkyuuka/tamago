@@ -56,6 +56,7 @@ blackcyc = "tamago.formats.blackcyc.handler:BlackCycHandler"
 scumm = "tamago.formats.scumm.handler:SCUMMHandler"
 silky = "tamago.formats.silky.handler:SilkyHandler"
 pfs = "tamago.formats.pfs.handler:PFSHandler"
+seraph = "tamago.formats.seraph.handler:SeraphHandler"
 
 [project.entry-points."tamago.formats.xp3.encryption"]
 fixed-xor = "tamago.formats.xp3.encryption.fixed_xor:FixedXorEncryption"
@@ -115,6 +116,7 @@ test-blackcyc = "pytest -n auto --maxprocesses 8 src/tamago/tests/blackcyc -m 'n
 test-scumm = "pytest -n auto --maxprocesses 8 src/tamago/tests/scumm -m 'not nonfree' {args}"
 test-silky = "pytest -n auto --maxprocesses 8 src/tamago/tests/silky -m 'not nonfree' {args}"
 test-pfs = "pytest -n auto --maxprocesses 8 src/tamago/tests/pfs -m 'not nonfree' {args}"
+test-seraph = "pytest -n auto --maxprocesses 8 src/tamago/tests/seraph -m 'not nonfree' {args}"
 test-tamago = "pytest -n auto --maxprocesses 8 src/tamago/tests/test_cli.py -m 'not nonfree' {args}"
 test-all = "pytest -n auto --maxprocesses 8 src/tamago/tests {args}"
 test-nonfree = "pytest -n auto --maxprocesses 8 src/tamago/tests -m nonfree {args}"
